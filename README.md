@@ -3,56 +3,85 @@
 
 ![Status](https://img.shields.io/badge/Status-In%20Progress-F4B942?style=flat-square)
 ![Capstone](https://img.shields.io/badge/Capstone-Team%20Project-7868E6?style=flat-square)
+![Award](https://img.shields.io/badge/Award-Grand%20Prize-D4A017?style=flat-square)
 
-카메라 영상, 수위 센서 및 기상 데이터를 활용하여 터널·지하차도의 침수 위험을 감지하고, 위험 상황에 대응하기 위한 AI 기반 도로 안전 관리 시스템입니다.
+AI 비전 기술을 활용하여 터널·지하차도의 침수 위험도를 실시간으로 판단하고, 위험 상황에 대응하기 위한 지능형 도로 안전 관리 시스템입니다.
 
-영상 분석과 센서 측정값, 외부 강수량 데이터를 종합하여 침수 위험도를 판단하고, 관리자 경고 및 자동 보고서 생성 기능을 구현하는 것을 목표로 합니다.
+카메라 기반 비접촉식 침수 감지, 단계별 위험도 판단, 실시간 모니터링 대시보드 및 LLM 기반 자동 보고서 생성 기능을 구현하였으며, 현재 침수 감지의 정확도와 신뢰성을 높이기 위한 추가 개발을 진행하고 있습니다.
 
 ## Tech Stack
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
 ![YOLO](https://img.shields.io/badge/YOLO-7868E6?style=flat-square)
+![Ollama](https://img.shields.io/badge/Ollama-333333?style=flat-square&logo=ollama&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![React](https://img.shields.io/badge/React-087EA4?style=flat-square&logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi-A22846?style=flat-square&logo=raspberrypi&logoColor=white)
-![LLM](https://img.shields.io/badge/LLM-8B8CFF?style=flat-square)
+
+---
+
+## Development Process
+
+침수 감지의 정확도와 신뢰성을 개선하기 위해 실험 및 멘토링 결과를 바탕으로 구현 방식을 지속적으로 개선하고 있습니다.
+
+| 단계 | 구현 방식 | 변경 배경 |
+|---|---|---|
+| 1차 | 물리 센서 + 카메라 | 물리 센서의 반복적인 오작동 및 신뢰성 문제 |
+| 2차 | OpenCV + Random Forest | 촬영 각도 및 환경 변화에 따른 수위 판단 성능 저하 |
+| 3차 | YOLO Detect | 기준 도형의 검출 여부를 활용한 침수 위험도 판단 |
+| 4차 (현재) | YOLO Detect + OpenCV | 객체 훼손 및 오판단 가능성을 고려한 이중 검증 방식 개발 |
+
+---
 
 ## My Contributions
 
 ### Completed
 
-- **기상청 API 신청 및 호출 테스트**
-  - 공공데이터포털에서 API 활용 신청 및 JSON 응답 확인
+- **테스트베드 구축 및 영상 데이터 수집**
+  - 침수 감지 실험용 수조 및 자동차 모형 환경 구축
+  - 일반 카메라와 적외선 카메라 비교 및 IR LED 촬영 환경 실험
+  - OpenCV 기반 영상 프레임 수집 및 학습 데이터 구축
 
-- **기상청 강수량 데이터 수집 코드 구현**
-  - 내성지하차도 및 만덕 진출입로의 위도·경도를 기상청 격자 좌표로 변환
-  - 기상청 초단기실황 API를 호출하여 1시간 강수량(RN1) 추출
-  - 환경변수를 활용한 API 인증키 관리
-  - [📂 Source Code - weather_api.py](./weather_api.py)
+- **Computer Vision & AI**
+  - OpenCV 기반 수면 경계 검출 및 픽셀 차이를 활용한 수위 측정 실험
+  - 영상 특징 추출 및 Random Forest 기반 침수 위험도 분류 실험
+  - YOLO Detect 학습용 이미지 수집, 객체 라벨링 및 모델 학습
+  - 수조 내부 기준 도형을 활용한 침수 위험도 판단 모델 적용
 
-- **AI 학습 데이터셋 공동 조사**
-  - 침수 감지 모델 학습에 활용할 데이터셋 조사 및 검토
+- **LLM 자동 보고서 생성**
+  - Ollama 및 Qwen3:1.7b 기반 로컬 LLM 보고서 생성 기능 구현
+  - 침수 위험도 및 경보 이력 기반 JSON 입력 구조와 프롬프트 설계
+  - 보고서 생성 시간 최적화 및 출력 형식 개선
 
-- **시연용 하드웨어 구성 검토 및 구매 목록 정리**
-  - Raspberry Pi, 카메라, 수위·빗물 센서 등 하드웨어 구성 검토
-  - 야간 촬영 및 방수 구조를 고려한 장비 선정
+  | 초기 생성 시간 | 최적화 후 | 시간 단축률 |
+  |---|---|---|
+  | 38.78초 | 14.32초 | 약 63.1% |
 
-### Planned
+  ※ 자체 개발 환경에서의 실험 측정 결과
 
-- **시연용 수조 이미지 데이터셋 구축 및 라벨링**
-  - 침수 상황별 이미지 수집 및 학습 데이터 구성
+- **Frontend Development**
+  - 관리자 로그인 화면 설계 및 구현
+  - 인증 실패 및 세션 만료 처리
+  - React 기반 실시간 모니터링 대시보드 UI 개선
+  - 시설별 침수 위험도, 경보 이력 및 수위 시각화 구현
 
-- **YOLO 기반 침수 감지 모델 학습 및 최종 모델 완성**
-  - 침수 감지 모델 학습, 성능 평가 및 개선
+### In Progress
 
-- **Ollama 기반 LLM 자동 보고서 생성 시스템 설계 및 개발**
-  - 침수 상황을 설명하는 보고서 생성 기능 구현
+- **YOLO Detect + OpenCV 기반 하이브리드 침수 감지 방식 개발**
+  - 객체 훼손 및 오판단 가능성을 고려한 이중 검증 구조 설계
+  - 수조 한쪽 벽면에는 기준 도형, 반대쪽 벽면에는 세로 기준선 배치
+  - 물과 접촉하면 흰색에서 투명하게 변하는 물감 활용
+  - YOLO Detect를 활용한 기준 도형 검출 및 침수 단계 판단
+  - OpenCV를 활용한 세로 기준선의 가시 길이 측정 및 수위 추정
+  - 두 분석 결과의 교차 검증을 통한 침수 감지 신뢰성 향상
 
-- **기상·센서·AI 분석 결과를 활용한 보고서 자동 생성 기능 구현**
-  - 다양한 데이터를 통합하여 보고서 생성
-
-- **실제 시연 환경 기반 AI 모델 성능 검증 및 시스템 통합 테스트**
-  - 수조 시연 환경에서 감지 정확도 및 시스템 동작 확인
+- **시스템 성능 개선 및 검증**
+  - 하이브리드 감지 방식 구현 및 학습 데이터 추가 구축
+  - 다양한 수위 및 촬영 환경에서의 감지 성능 검증
+  - 캡스톤 경진대회 본선 발표 및 시스템 시연 준비
 
 ---
 
@@ -61,8 +90,8 @@
 | Competition | Status |
 |---|---|
 | 2026 모두의 창업 2차 | 1R 진출 · 참가 중 |
-| 교내 콜라보 경진대회 | 참가 중 |
-| 교내 캡스톤 경진대회 | 예선 참가 중 |
+| 교내 콜라보 경진대회 | 🏆 최우수상 수상 |
+| 교내 캡스톤 경진대회 | 본선 진출 · 발표 및 시연 예정 |
 
 ---
 
