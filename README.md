@@ -1,102 +1,209 @@
+<div align="center">
 
 # AI-Based Flood Detection & Road Safety System
 
-![Status](https://img.shields.io/badge/Status-In%20Progress-F4B942?style=flat-square)
-![Capstone](https://img.shields.io/badge/Capstone-Team%20Project-7868E6?style=flat-square)
-![Award](https://img.shields.io/badge/Award-Grand%20Prize-D4A017?style=flat-square)
+![Status](https://img.shields.io/badge/STATUS-COMPLETED-263746?style=flat-square)
+![Project](https://img.shields.io/badge/CAPSTONE-DESIGN-526D82?style=flat-square)
+![Award](https://img.shields.io/badge/GRAND%20PRIZE-2%20AWARDS-526D82?style=flat-square)
 
-AI 비전 기술을 활용하여 터널·지하차도의 침수 위험도를 실시간으로 판단하고, 위험 상황에 대응하기 위한 지능형 도로 안전 관리 시스템입니다.
+<sub>2026 · Team Project · Dong-Eui University</sub>
 
-카메라 기반 비접촉식 침수 감지, 단계별 위험도 판단, 실시간 모니터링 대시보드 및 LLM 기반 자동 보고서 생성 기능을 구현하였으며, 현재 침수 감지의 정확도와 신뢰성을 높이기 위한 추가 개발을 진행하고 있습니다.
+</div>
 
-## Tech Stack
+<br>
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
-![YOLO](https://img.shields.io/badge/YOLO-7868E6?style=flat-square)
-![Ollama](https://img.shields.io/badge/Ollama-333333?style=flat-square&logo=ollama&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![React](https://img.shields.io/badge/React-087EA4?style=flat-square&logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi-A22846?style=flat-square&logo=raspberrypi&logoColor=white)
+## 01. OVERVIEW
 
----
+AI 영상 분석을 활용하여 지하차도의 침수 위험도를 실시간으로 판단하고, 자동 경보 및 LLM 기반 보고서를 제공하는 도로 안전 관리 시스템입니다.
 
-## Development Process
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./테스트베드.jpg" width="100%" alt="Physical Testbed">
+    </td>
+    <td width="50%" align="center">
+      <img src="./실시간 대시보드.jpg" width="100%" alt="Monitoring Dashboard">
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><b>Physical Testbed</b></td>
+    <td align="center"><b>Monitoring Dashboard</b></td>
+  </tr>
+</table>
 
-침수 감지의 정확도와 신뢰성을 개선하기 위해 실험 및 멘토링 결과를 바탕으로 구현 방식을 지속적으로 개선하고 있습니다.
+<br>
+
+## 02. TECH STACK
+
+![Python](https://img.shields.io/badge/Python-526D82?style=flat-square&logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-526D82?style=flat-square&logo=opencv&logoColor=white)
+![YOLOv8n](https://img.shields.io/badge/YOLOv8n-526D82?style=flat-square)
+![Ollama](https://img.shields.io/badge/Ollama-526D82?style=flat-square&logo=ollama&logoColor=white)
+![React](https://img.shields.io/badge/React-526D82?style=flat-square&logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-526D82?style=flat-square&logo=vite&logoColor=white)
+![Leaflet](https://img.shields.io/badge/Leaflet-526D82?style=flat-square&logo=leaflet&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-526D82?style=flat-square&logo=springboot&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-526D82?style=flat-square&logo=mysql&logoColor=white)
+![Azure](https://img.shields.io/badge/Microsoft%20Azure-526D82?style=flat-square)
+![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi-526D82?style=flat-square&logo=raspberrypi&logoColor=white)
+![Roboflow](https://img.shields.io/badge/Roboflow-526D82?style=flat-square&logo=roboflow&logoColor=white)
+
+<br>
+
+## 03. MY CONTRIBUTIONS
+
+- **Frontend** — 통합 관제 대시보드 기능 구현 및 UI/UX 개선
+- **LLM** — 자동 보고서 생성 기능 구현 및 성능 최적화
+- **AI** — 영상 분석 실험, 학습 데이터 구축 및 모델 학습
+- **Validation** — 테스트베드 구축 및 시스템 검증
+
+<br>
+
+## 04. RESULTS
+
+| Performance | Result |
+|---|---|
+| AI 위험도 판단 일치율 | **80%** (48/60) |
+| LLM 보고서 생성 시간 | **38.78초 → 14.32초** |
+| LLM 보고서 생성 시간 단축률 | **63.1%** |
+
+<sub>수조 기반 테스트베드 및 자체 개발 환경에서 측정한 실험 결과입니다. 실제 도로 환경에서 검증한 성능으로 해석하지 않습니다.</sub>
+
+### Awards
+
+- 🏆 **2026 교내 캡스톤디자인 경진대회 최우수상** — [View Award Certificate](./capstone-award-2026-public.pdf)
+- 🏆 **2026 교내 콜라보 프로젝트 경진대회 최우수상**
+
+<br>
+
+## 05. TECHNICAL DETAILS
+
+<details>
+<summary><b>System Architecture</b></summary>
+
+<br>
+
+```mermaid
+flowchart TD
+    A[Camera / Raspberry Pi] --> B[Azure AI Server]
+    B --> C[YOLOv8n]
+    B --> D[OpenCV]
+    C --> E[Hybrid Risk Assessment]
+    D --> E
+    E --> F[Spring Boot]
+    F --> G[MySQL]
+    F --> H[React / Leaflet]
+    F --> I[Ollama / Qwen3]
+    F --> J[Email Alert]
+
+    classDef main fill:#263746,stroke:#526D82,color:#FFFFFF
+    classDef sub fill:#526D82,stroke:#9DB2BF,color:#FFFFFF
+    class A,B,E,F main
+    class C,D,G,H,I,J sub
+```
+
+시스템의 논리적 처리 흐름을 나타낸 구성도입니다.
+
+### Key Features
+
+- YOLO와 OpenCV 기반 하이브리드 침수 감지
+- 연속 촬영 이미지 기반 위험 단계 확정
+- 실시간 침수 위험도 및 수위 모니터링
+- Leaflet 기반 시설 위치 시각화
+- 위험 단계 변경 시 경보 및 이메일 발송
+- LLM 기반 자동 보고서 생성
+- 관리자 로그인 및 인증 실패 처리
+
+</details>
+
+<details>
+<summary><b>Development Process</b></summary>
+
+<br>
 
 | 단계 | 구현 방식 | 변경 배경 |
 |---|---|---|
-| 1차 | 물리 센서 + 카메라 | 물리 센서의 반복적인 오작동 및 신뢰성 문제 |
-| 2차 | OpenCV + Random Forest | 촬영 각도 및 환경 변화에 따른 수위 판단 성능 저하 |
-| 3차 | YOLO Detect | 기준 도형의 검출 여부를 활용한 침수 위험도 판단 |
-| 4차 (현재) | YOLO Detect + OpenCV | 객체 훼손 및 오판단 가능성을 고려한 이중 검증 방식 개발 |
+| 1차 | 물리 센서 + 카메라 | 센서 오작동 및 신뢰성 문제 |
+| 2차 | OpenCV + Random Forest | 촬영 환경에 따른 수위 판단 성능 저하 |
+| 3차 | YOLO Detect | 기준 도형 검출을 활용한 위험도 판단 |
+| 최종 | YOLO Detect + OpenCV | 두 감지 결과의 교차 검증을 통한 신뢰성 향상 |
+
+</details>
+
+<details>
+<summary><b>Detailed Contributions</b></summary>
+
+<br>
+
+### Frontend Development
+
+- React 기반 통합 관제 대시보드 기능 구현 및 UI/UX 개선
+- Leaflet 기반 지도 및 시설 위치 표시
+- 시설별 침수 위험도 및 수위 시각화
+- 경보 이력 조회 화면 구현
+- 관리자 로그인 및 인증 실패 처리
+
+### LLM & Report Automation
+
+- Ollama 및 Qwen3:1.7b 기반 로컬 LLM 환경 구축
+- JSON 입력 데이터 구조 및 프롬프트 설계
+- 자동 보고서 생성 기능 구현
+- 보고서 생성 시간 최적화
+
+### AI Research & Development
+
+- OpenCV 기반 수면 경계 검출 실험
+- Random Forest 기반 침수 위험도 분류 실험
+- YOLO 학습 데이터 수집 및 객체 라벨링
+- YOLO 모델 학습 참여
+
+### Testbed & System Validation
+
+- 수조 및 자동차 모형 실험 환경 구축
+- 일반 카메라와 적외선 카메라 비교 실험
+- IR LED 촬영 환경 실험
+- 영상 프레임 수집 및 학습 데이터 구축
+- 최종 시스템 테스트 및 검증
+
+</details>
+
+<details>
+<summary><b>Evaluation & Limitations</b></summary>
+
+<br>
+
+### Dataset
+
+| 구분 | 이미지 수 | 비율 |
+|---|---:|---:|
+| Training | 180 | 60% |
+| Validation | 60 | 20% |
+| Test | 60 | 20% |
+| Total | 300 | 100% |
+
+### Limitations & Future Work
+
+본 프로젝트는 수조 기반 테스트베드에서 검증한 프로토타입입니다.
+
+- 실제 터널 및 지하차도 환경의 영상 데이터 확보
+- 다양한 조명 및 촬영 각도에서의 성능 검증
+- 학습 데이터 다양성 확보 및 모델 성능 개선
+- 수위 측정 정밀도 및 위험도 판단 신뢰성 향상
+
+</details>
+
+<details>
+<summary><b>Additional Activities</b></summary>
+
+<br>
+
+- 2026 모두의 창업 2차 — 1R 진출, 2R 미진출
+- 창업 멘토링 참여 및 사업계획서 제출
+
+</details>
+
+<br>
 
 ---
 
-## My Contributions
-
-### Completed
-
-- **테스트베드 구축 및 영상 데이터 수집**
-  - 침수 감지 실험용 수조 및 자동차 모형 환경 구축
-  - 일반 카메라와 적외선 카메라 비교 및 IR LED 촬영 환경 실험
-  - OpenCV 기반 영상 프레임 수집 및 학습 데이터 구축
-
-- **Computer Vision & AI**
-  - OpenCV 기반 수면 경계 검출 및 픽셀 차이를 활용한 수위 측정 실험
-  - 영상 특징 추출 및 Random Forest 기반 침수 위험도 분류 실험
-  - YOLO Detect 학습용 이미지 수집, 객체 라벨링 및 모델 학습
-  - 수조 내부 기준 도형을 활용한 침수 위험도 판단 모델 적용
-
-- **LLM 자동 보고서 생성**
-  - Ollama 및 Qwen3:1.7b 기반 로컬 LLM 보고서 생성 기능 구현
-  - 침수 위험도 및 경보 이력 기반 JSON 입력 구조와 프롬프트 설계
-  - 보고서 생성 시간 최적화 및 출력 형식 개선
-
-  | 초기 생성 시간 | 최적화 후 | 시간 단축률 |
-  |---|---|---|
-  | 38.78초 | 14.32초 | 약 63.1% |
-
-  ※ 자체 개발 환경에서의 실험 측정 결과
-
-- **Frontend Development**
-  - 관리자 로그인 화면 설계 및 구현
-  - 인증 실패 및 세션 만료 처리
-  - React 기반 실시간 모니터링 대시보드 UI 개선
-  - 시설별 침수 위험도, 경보 이력 및 수위 시각화 구현
-
-### In Progress
-
-- **YOLO Detect + OpenCV 기반 하이브리드 침수 감지 방식 개발**
-  - 객체 훼손 및 오판단 가능성을 고려한 이중 검증 구조 설계
-  - 수조 한쪽 벽면에는 기준 도형, 반대쪽 벽면에는 세로 기준선 배치
-  - 물과 접촉하면 흰색에서 투명하게 변하는 물감 활용
-  - YOLO Detect를 활용한 기준 도형 검출 및 침수 단계 판단
-  - OpenCV를 활용한 세로 기준선의 가시 길이 측정 및 수위 추정
-  - 두 분석 결과의 교차 검증을 통한 침수 감지 신뢰성 향상
-
-- **시스템 성능 개선 및 검증**
-  - 하이브리드 감지 방식 구현 및 학습 데이터 추가 구축
-  - 다양한 수위 및 촬영 환경에서의 감지 성능 검증
-  - 캡스톤 경진대회 본선 발표 및 시스템 시연 준비
-
----
-
-## 🏆 Competitions
-
-| Competition | Status |
-|---|---|
-| 2026 모두의 창업 2차 | 1R 진출 · 참가 중 |
-| 교내 콜라보 경진대회 | 🏆 최우수상 수상 |
-| 교내 캡스톤 경진대회 | 본선 진출 · 발표 및 시연 예정 |
-
----
-
-## Repository Information
-
-본 저장소는 캡스톤디자인 팀 프로젝트에서 **직접 담당한 기능의 소스코드와 개발 기록**을 정리하기 위한 개인 저장소입니다.
-
-프로젝트 진행에 따라 구현 코드 및 개발 내용을 지속적으로 업데이트할 예정입니다.
+<sub>본 저장소는 캡스톤디자인 팀 프로젝트에서 직접 담당한 기능의 소스코드 및 개발 기록을 정리한 개인 저장소입니다.</sub>
