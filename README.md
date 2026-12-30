@@ -72,7 +72,7 @@ AI 영상 분석을 활용하여 지하차도의 침수 위험도를 실시간�
 ### Awards
 
 - 🏆 **2026 교내 캡스톤디자인 경진대회 최우수상** — [View Award Certificate](./capstone-award-2026-public.pdf)
-- 🏆 **2026 교내 콜라보 프로젝트 경진대회 최우수상**
+- 🏆 **2026 교내 콜라보 프로젝트 경진대회 최우수상** — [View Award Certificate](./collaboration-2026-public.pdf)
 
 <br>
 
